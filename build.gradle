@@ -1,3 +1,5 @@
+import org.apache.tools.ant.filters.FixCrLfFilter
+
 plugins {
     id 'org.jetbrains.kotlin.jvm' version '2.3.0'
     id 'antlr'
@@ -18,6 +20,7 @@ dependencies {
     implementation 'org.antlr:antlr4-runtime:4.13.1'
     // JSON (used by JsonToModelConverter to turn JSON event payloads into the runtime object model)
     implementation 'org.json:json:20240303'
+    implementation 'org.jetbrains.kotlin:kotlin-reflect:2.4.0'
     testImplementation 'org.jetbrains.kotlin:kotlin-test'
     implementation fileTree(dir: 'lib', include: ['*.jar'])
 
@@ -42,6 +45,9 @@ tasks.register('copyAntlrSources', Copy) {
     dependsOn generateGrammarSource
     from "${buildDir}/generated-src/antlr/main"
     into "${projectDir}/src/main/java"
+
+    //Fix for Windows generating CRLF files
+    filter(FixCrLfFilter, eol: FixCrLfFilter.CrLf.newInstance("lf"), fixlast: false)
 }
 
 // Task to fix package statements in kmodel classes

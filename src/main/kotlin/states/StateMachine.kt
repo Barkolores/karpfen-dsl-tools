@@ -15,6 +15,9 @@
  */
 package states
 
+import componentSystem.ComponentRegistry
+import componentSystem.ComponentSystem
+
 /**
  * Represents a hierarchical state machine definition attached to a specific class.
  *
@@ -23,12 +26,14 @@ package states
  * @property transitions List of state transitions with conditions.
  * @property macros List of macro definitions for use in actions and conditions.
  */
-data class StateMachine(
+data class StateMachine (
     val attachedToClass: String,
     val states: MutableList<State>,
     val transitions: MutableList<TransitionLike>,
     val macros: MutableList<Macro>
-    ) {
+    ) : ComponentSystem {
+
+    override val componentRegistry: ComponentRegistry = ComponentRegistry()
 
     /**
      * The normal and split transitions that leave [stateName], in definition order. These are the
